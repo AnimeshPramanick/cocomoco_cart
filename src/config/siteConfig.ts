@@ -45,8 +45,8 @@ export const SITE_CONFIG = {
    * BUSINESS CONTACT & LINKS (EDITABLE)
    * Update whatsappNumber in international format without '+' or spaces (e.g. '9198XXXXXXXX')
    */
-  whatsappNumber: '919000000000',
-  displayPhone: '+91 90000 00000 (Update Number)',
+  whatsappNumber: '919073273836',
+  displayPhone: '+91 90732 73836',
   instagramHandle: '@cocomococart',
   instagramUrl: 'https://www.instagram.com/',
   googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Maidan+Kolkata+West+Bengal',
