@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream-brand: #FFF5E8;
+  --color-milk-brand: #F4E8D5;
+  --color-cocoa-brand: #49352D;
+  --color-coffee-brand: #795D4B;
+  --color-caramel-brand: #C9955C;
+  --color-caramel-deep: #AD7946;
+  --color-honey-brand: #E8C98D;
+  --color-sage-brand: #A9B59A;
+  --color-card-brand: #FFFAF2;
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-hand: "Caveat", cursive;
+}
+
+:root {
+  --coco-cream: #FFF5E8;
+  --coco-milk: #F4E8D5;
+  --coco-cocoa: #49352D;
+  --coco-coffee: #795D4B;
+  --coco-caramel: #C9955C;
+  --coco-caramel-deep: #AD7946;
+  --coco-honey: #E8C98D;
+  --coco-sage: #A9B59A;
+  --coco-card: #FFFAF2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html,
+body {
+  background-color: var(--coco-cream);
+  color: var(--coco-cocoa);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Custom subtle warm paper grain texture */
+.coco-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Cozy warm café polka dot textures */
+.coco-dots-warm {
+  background-image: radial-gradient(rgba(201, 149, 92, 0.24) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.coco-dots-sage {
+  background-image: radial-gradient(rgba(169, 181, 154, 0.34) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+/* Marquee animation — opt into motion safely */
+@keyframes coco-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.coco-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .coco-marquee-track {
+    animation: coco-marquee 28s linear infinite;
+  }
+  .coco-marquee-track[data-reverse="true"] {
+    animation-direction: reverse;
+    animation-duration: 32s;
+  }
+}
+
+.coco-marquee-wrapper:hover .coco-marquee-track,
+.coco-marquee-track[data-paused="true"] {
+  animation-play-state: paused !important;
+}
+
+/* Gentle CSS float for decorative stickers */
+@keyframes coco-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(var(--float-rot, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(calc(var(--float-rot, 0deg) + 3deg));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .coco-float {
+    animation: coco-float var(--float-dur, 4.8s) ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+  }
+}
+
+/* Tactile warm coffee-brown sticker shadows */
+.sticker-shadow {
+  box-shadow: 0 6px 0 #795D4B;
+}
+
+.sticker-shadow-sm {
+  box-shadow: 0 4px 0 #795D4B;
+}
+
+.soft-card-shadow {
+  box-shadow: 0 18px 40px -16px rgba(121, 93, 75, 0.18);
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF5E8;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9955C;
+  border-radius: 999px;
+  border: 2px solid #FFF5E8;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #AD7946;
+}
+
+/* Hide horizontal scrollbar on mobile snap carousel while preserving accessibility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Focus-visible ring for keyboard accessibility */
+:focus-visible {
+  outline: 3px solid #C9955C;
+  outline-offset: 3px;
+}
